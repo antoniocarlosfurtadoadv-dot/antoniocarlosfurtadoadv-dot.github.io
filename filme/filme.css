@@ -1,0 +1,21 @@
+/* Filme de apresentação (logo abaixo da abertura) */
+.filme{width:min(1160px,100% - 40px);margin:0 auto;padding:10px 0 70px;scroll-margin-top:84px;position:relative;z-index:1}
+.filme-quadro{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#000;aspect-ratio:1920/872;box-shadow:0 0 0 1px #22f06a1f,0 30px 90px #22f06a24}
+.filme-quadro video,.filme-quadro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.filme-quadro.tocando video{object-fit:contain}
+.filme-abrir{position:absolute;inset:0;width:100%;border:0;padding:0;cursor:pointer;font:inherit;color:#fff;background:linear-gradient(180deg,#0000 45%,#000000b3);display:flex;align-items:center;justify-content:center}
+.filme-play{width:92px;height:92px;border-radius:50%;background:var(--neon);display:grid;place-items:center;box-shadow:0 0 0 12px #22f06a2e,0 0 60px #22f06a80;transition:transform .2s}
+.filme-play svg{width:34px;height:34px;margin-left:6px;fill:#03140a}
+.filme-abrir:hover .filme-play{transform:scale(1.07)}
+.filme-abrir:focus-visible{outline:3px solid var(--neon);outline-offset:-6px}
+.filme-rotulo{position:absolute;left:26px;right:26px;bottom:20px;display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:650;text-align:left}
+.filme-rotulo span:last-child{color:#c9d8d0;font-weight:500;white-space:nowrap}
+.filme-nota{color:var(--mut);font-size:13px;line-height:1.55;margin:14px 4px 0}
+.filme-cta svg{width:12px;height:12px;fill:currentColor}
+@media (min-width:761px){.zF3XJG_hero.com-filme{min-height:76vh;padding:64px 0 44px}}
+@media (max-width:760px){
+  .filme{padding:0 0 40px;scroll-margin-top:72px}
+  .filme-quadro{aspect-ratio:9/16;max-width:420px;margin:0 auto}
+  .filme-play{width:80px;height:80px}
+  .filme-nota{max-width:420px;margin:14px auto 0}
+}
