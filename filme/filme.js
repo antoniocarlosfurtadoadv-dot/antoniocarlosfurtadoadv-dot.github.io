@@ -2,6 +2,7 @@
    O filme completo só é baixado quando a pessoa toca em assistir. */
 (function () {
   'use strict';
+  var VERSAO = '?v=3';   // mudar a cada filme novo, para o navegador não mostrar o antigo
   var TEXTOS = {
     pt: {
       secao: 'Filme de apresentação', assistir: 'Assistir ao filme', som: '1min45 · com som',
@@ -25,7 +26,7 @@
     secao.className = 'filme';
     secao.setAttribute('aria-label', t.secao);
     secao.innerHTML =
-      '<div class="filme-quadro"><img alt="" src="/filme/capa' + sufixo + '.jpg">' +
+      '<div class="filme-quadro"><img alt="" src="/filme/capa' + sufixo + '.jpg' + VERSAO + '">' +
       '<button type="button" class="filme-abrir" aria-label="' + t.assistir + '"><span class="filme-play">' + PLAY + '</span>' +
       '<span class="filme-rotulo"><span>' + t.assistir + '</span><span>' + t.som + '</span></span></button></div>' +
       '<p class="filme-nota">' + t.nota + '</p>';
@@ -40,8 +41,8 @@
       previa.setAttribute('aria-hidden', 'true');
       previa.tabIndex = -1;
       previa.preload = 'none';
-      previa.poster = '/filme/capa' + sufixo + '.jpg';
-      previa.src = '/filme/previa' + sufixo + '.mp4';
+      previa.poster = '/filme/capa' + sufixo + '.jpg' + VERSAO;
+      previa.src = '/filme/previa' + sufixo + '.mp4' + VERSAO;
       quadro.insertBefore(previa, abrir);
       new IntersectionObserver(function (es, obs) {
         if (!previa) return obs.disconnect();
@@ -57,8 +58,8 @@
       filme.playsInline = true;
       filme.setAttribute('playsinline', '');
       filme.setAttribute('aria-label', t.secao);
-      filme.poster = '/filme/capa' + sufixo + '.jpg';
-      filme.src = '/filme/filme-' + lingua + sufixo + '.mp4';
+      filme.poster = '/filme/capa' + sufixo + '.jpg' + VERSAO;
+      filme.src = '/filme/filme-' + lingua + sufixo + '.mp4' + VERSAO;
       if (previa) { previa.pause(); previa.removeAttribute('src'); previa.load(); previa = null; }
       quadro.classList.add('tocando');
       quadro.replaceChildren(filme);
